@@ -1,0 +1,31 @@
+class SelfEatingNumber {
+
+    public static void main(String[] args) {
+        int num = 312;
+        int temp = num;
+
+        boolean selfEating = true;
+
+        while (temp > 9) {
+            int digit = temp % 10;
+
+            if (digit == 0 || temp / digit != (temp / digit))
+            {
+                selfEating = false;
+                break;
+            }
+
+            if ((temp / 10) % digit != 0) {
+                selfEating = false;
+                break;
+            }
+
+            temp /= 10;
+        }
+
+        if (selfEating)
+            System.out.println(num + " is a Self-Eating Number");
+        else
+            System.out.println(num + " is NOT a Self-Eating Number");
+    }
+}
